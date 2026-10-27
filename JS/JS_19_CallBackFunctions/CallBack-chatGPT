@@ -1,0 +1,1384 @@
+I reviewed your JavaScript callback program. I'll prepare **easy-to-understand notes with simple examples, execution flow, diagrams, important points, and interview questions**, following the concepts covered in your program.
+
+The notes will be especially useful for your **Playwright with TypeScript and Cypress automation learning**.
+
+# JavaScript Callbacks — Complete Notes
+
+## 1. What is a Callback Function?
+
+A **callback is a function passed as an argument to another function so that the receiving function can execute it.** Pasted text
+
+### Simple example
+
+```javascript
+function testing(callback) {
+    console.log("Hello");
+    callback();
+}
+
+function print() {
+    console.log("Hello World");
+}
+
+testing(print);
+```
+
+### Output
+
+```text
+Hello
+Hello World
+```
+
+### How does it work?
+
+Let's understand the execution step by step.
+
+**Step 1:** We define the `testing()` function.
+
+```javascript
+function testing(callback) {
+    console.log("Hello");
+    callback();
+}
+```
+
+- `testing` is the main function.
+- `callback` is a parameter that will receive a function.
+- `callback()` executes the function received by that parameter.
+
+**Step 2:** We define the `print()` function.
+
+```javascript
+function print() {
+    console.log("Hello World");
+}
+```
+
+**Step 3:** We pass `print` to `testing()`.
+
+```javascript
+testing(print);
+```
+
+Here, `print` is passed without parentheses because we want to pass the function itself, not execute it immediately.
+
+Inside `testing()`, the parameter `callback` refers to the `print` function.
+
+Conceptually:
+
+```javascript
+callback = print;
+```
+
+When JavaScript executes `callback()`, it executes `print()`.
+
+### Execution flow diagram
+
+```text
+          testing(print)
+                |
+                v
+      callback receives print
+                |
+                v
+       console.log("Hello")
+                |
+                v
+           callback()
+                |
+                v
+             print()
+                |
+                v
+     console.log("Hello World")
+```
+
+**Remember:** Passing a function and calling a function are two different things.
+
+| Code | Meaning |
+|---|---|
+| `testing(print)` | Passes the `print` function to `testing`. |
+| `callback` | Refers to the function received as an argument. |
+| `callback()` | Executes the received function. |
+| `print()` | Executes `print` directly. |
+| `testing(print())` | Executes `print` immediately and passes its return value to `testing`, which is usually not what you want for this example. |
+
+---
+
+## 2. Four Ways to Pass a Callback Function
+
+Your program demonstrates four ways to pass a function as a callback. Pasted text
+
+### Method 1: Passing a Named Function
+
+```javascript
+function testing(callback) {
+    console.log("Hello");
+    callback();
+}
+
+function print() {
+    console.log("Hello World");
+}
+
+testing(print);
+```
+
+Here, `print` is a named function.
+
+**Output:**
+```text
+Hello
+Hello World
+```
+
+### Method 2: Passing a Function Expression
+
+A function expression stores a function in a variable.
+
+```javascript
+function testing(callback) {
+    console.log("Hello");
+    callback();
+}
+
+let coding = function doCoding() {
+    console.log("I am coding");
+};
+
+testing(coding);
+```
+
+**Output:**
+```text
+Hello
+I am coding
+```
+
+Here:
+
+- `coding` is the variable holding the function.
+- `doCoding` is the function's internal name.
+- `testing(coding)` passes the function to `testing`.
+- `callback()` executes the function.
+
+### Method 3: Passing an Anonymous Function
+
+An anonymous function is a function without a name.
+
+```javascript
+function testing(callback) {
+    console.log("Hello");
+    callback();
+}
+
+testing(function () {
+    console.log("I am running");
+});
+```
+
+**Output:**
+```text
+Hello
+I am running
+```
+
+Notice that we pass the function directly without creating a separate function variable.
+
+### Method 4: Passing an Arrow Function
+
+Arrow functions provide a concise way to write functions.
+
+```javascript
+function testing(callback) {
+    console.log("Hello");
+    callback();
+}
+
+testing(() => {
+    console.log("Hello Arrow JS");
+});
+```
+
+**Output:**
+```text
+Hello
+Hello Arrow JS
+```
+
+### Which method should you prefer?
+
+| Method | Example | Common use |
+|---|---|---|
+| Named function | `testing(print)` | Reusing an existing function |
+| Function expression | `testing(coding)` | Reusing a function stored in a variable |
+| Anonymous function | `testing(function() {})` | Inline callbacks |
+| Arrow function | `testing(() => {})` | Concise inline callbacks |
+
+**Important for Playwright and Cypress:** Arrow functions are common when writing callbacks, but they are not mandatory. Choose the function style that best fits the situation.
+
+---
+
+## 3. Callbacks with JavaScript's `map()` Method
+
+Your program also demonstrates callbacks using the `map()` method. Pasted text
+
+### Example
+
+```javascript
+let numbers = [1, 2, 3, 4];
+
+let result = numbers.map((n) => n * 2);
+
+console.log(result);
+```
+
+**Output:**
+```text
+[2, 4, 6, 8]
+```
+
+### Explanation
+
+```javascript
+numbers.map((n) => n * 2);
+```
+
+Here:
+
+- `map()` is the method being called.
+- `(n) => n * 2` is the callback function.
+- `n` receives each array element.
+- `n * 2` calculates the doubled value.
+- `map()` returns a new array containing the results.
+
+### Execution diagram
+
+```text
+Original Array
+  [1, 2, 3, 4]
+         |
+         v
+        map()
+         |
+         v
+ Callback: n => n * 2
+         |
+         v
+  1 × 2 = 2
+  2 × 2 = 4
+  3 × 2 = 6
+  4 × 2 = 8
+         |
+         v
+ Result: [2, 4, 6, 8]
+```
+
+### Another example
+
+```javascript
+let names = ["Dhaval", "Komal", "Rahul"];
+
+let result = names.map((name) => name.toUpperCase());
+
+console.log(result);
+```
+
+Output:
+
+```text
+["DHAVAL", "KOMAL", "RAHUL"]
+```
+
+**Key takeaway:** Callbacks are not limited to custom functions. JavaScript methods such as `map()` also accept callbacks.
+
+---
+
+## 4. Calculator Example — Understanding the Real Advantage of Callbacks
+
+This is one of the most important examples in your program because it explains why callbacks are useful when designing reusable utility functions. Pasted text
+
+### Step 1: Create the individual operations
+
+```javascript
+let add = (a, b) => a + b;
+
+let sub = (a, b) => a - b;
+
+let mul = (a, b) => a * b;
+
+let div = (a, b) => a / b;
+```
+
+Each function performs a different operation.
+
+For example:
+
+```javascript
+console.log(add(10, 20)); // 30
+
+console.log(sub(10, 20)); // -10
+
+console.log(mul(10, 20)); // 200
+
+console.log(div(10, 20)); // 0.5
+```
+
+### Step 2: Create a generic calculator function
+
+```javascript
+function calculator(callback, a, b) {
+    console.log("Doing the calculation...");
+
+    return callback(a, b);
+}
+```
+
+This function accepts three arguments:
+
+1. `callback` — the operation to perform.
+2. `a` — the first number.
+3. `b` — the second number.
+
+The `calculator()` function does not need to know how addition, subtraction, multiplication, or division works internally.
+
+It simply executes the callback with the supplied numbers.
+
+### Step 3: Use the calculator
+
+```javascript
+let result1 = calculator(add, 10, 20);
+
+console.log(result1);
+```
+
+Output:
+
+```text
+Doing the calculation...
+30
+```
+
+Now try other operations:
+
+```javascript
+console.log(calculator(sub, 100, 90));
+
+console.log(calculator(mul, 100, 20));
+
+console.log(calculator(div, 100, 20));
+```
+
+Output:
+
+```text
+Doing the calculation...
+10
+
+Doing the calculation...
+2000
+
+Doing the calculation...
+5
+```
+
+### Execution flow
+
+Let's understand this statement:
+
+```javascript
+calculator(add, 10, 20);
+```
+
+```text
+             calculator(add, 10, 20)
+                        |
+                        v
+            callback receives add
+                        |
+                        v
+               a = 10, b = 20
+                        |
+                        v
+             "Doing the calculation..."
+                        |
+                        v
+                callback(a, b)
+                        |
+                        v
+                  add(10, 20)
+                        |
+                        v
+                     10 + 20
+                        |
+                        v
+                 Returns 30
+```
+
+### Why is this approach useful?
+
+Imagine that you want to add percentage and square-root operations later.
+
+You can create additional functions without changing the generic calculator.
+
+```javascript
+let percentage = (a, b) => (a * b) / 100;
+
+let square = (a) => a * a;
+```
+
+The percentage operation can be used directly:
+
+```javascript
+console.log(calculator(percentage, 200, 10));
+```
+
+Output:
+
+```text
+Doing the calculation...
+20
+```
+
+The calculator remains reusable because the operation is supplied as a callback.
+
+**Important distinction:** This is an example of flexible function design. It is similar to abstraction in Java at a conceptual level, but callbacks and Java's abstraction mechanisms are not the same thing.
+
+---
+
+## 5. Passing Values to a Callback
+
+A callback can receive arguments just like any other function.
+
+Your program demonstrates passing one value and then multiple values to a callback. Pasted text
+
+### Example 1: Passing one value
+
+```javascript
+function printing(callback) {
+    console.log("Hello printing");
+
+    callback(100);
+}
+
+printing((num) => {
+    console.log("Hello", num);
+});
+```
+
+Output:
+
+```text
+Hello printing
+Hello 100
+```
+
+### How does it work?
+
+The important statement is:
+
+```javascript
+callback(100);
+```
+
+The value `100` is passed to the callback.
+
+The receiving arrow function is:
+
+```javascript
+(num) => {
+    console.log("Hello", num);
+}
+```
+
+Therefore:
+
+```text
+num = 100
+```
+
+### Example 2: Passing two values
+
+```javascript
+function printing(callback) {
+    console.log("Hello printing");
+
+    callback(100, 200);
+}
+
+printing((num1, num2) => {
+    console.log("Sum:", num1 + num2);
+});
+```
+
+Output:
+
+```text
+Hello printing
+Sum: 300
+```
+
+### Execution flow
+
+```text
+printing(callback)
+        |
+        v
+callback(100, 200)
+        |
+        v
+num1 = 100
+num2 = 200
+        |
+        v
+num1 + num2
+        |
+        v
+      300
+```
+
+### Important rule
+
+The arguments passed to the callback must be understood in relation to the callback's parameters.
+
+For example:
+
+```javascript
+callback(100, 200);
+```
+
+And:
+
+```javascript
+(num1, num2) => {
+    console.log(num1 + num2);
+}
+```
+
+The first argument goes to `num1`, and the second goes to `num2`.
+
+You can pass more values when your use case requires them.
+
+---
+
+## 6. Can We Pass Multiple Callback Functions?
+
+**Yes!** A function can accept multiple callback functions as arguments. Pasted text
+
+### Example
+
+```javascript
+function finding(callback1, callback2) {
+    console.log("Doing something...");
+
+    callback1();
+    callback2();
+}
+
+function coding() {
+    console.log("Hello coding");
+}
+
+function writing() {
+    console.log("Hello writing");
+}
+
+finding(coding, writing);
+```
+
+### Output
+
+```text
+Doing something...
+Hello coding
+Hello writing
+```
+
+### Execution flow
+
+```text
+        finding(coding, writing)
+                   |
+                   v
+        callback1 = coding
+        callback2 = writing
+                   |
+                   v
+      "Doing something..."
+                   |
+                   v
+            callback1()
+                   |
+                   v
+             coding()
+                   |
+                   v
+            callback2()
+                   |
+                   v
+             writing()
+```
+
+### Important points
+
+- `callback1` receives the `coding` function.
+- `callback2` receives the `writing` function.
+- `callback1()` executes the first function.
+- `callback2()` executes the second function.
+
+**Remember:** A function can accept zero, one, or multiple callback functions. The number depends on the function's design.
+
+---
+
+## 7. Callback Example from Web Automation
+
+This is particularly relevant to your Playwright and Cypress learning.
+
+Your program uses a generic function that receives an action and an element. Pasted text
+
+### Step 1: Create an action function
+
+```javascript
+function click(element) {
+    console.log("Click on:", element);
+}
+```
+
+This function accepts an element and prints its name.
+
+### Step 2: Create a generic action function
+
+```javascript
+function performAction(callbackAction, element) {
+    console.log("Performing action...");
+
+    callbackAction(element);
+}
+```
+
+This function accepts:
+
+- `callbackAction` — the action to perform.
+- `element` — the element on which the action is performed.
+
+### Step 3: Call the generic function
+
+```javascript
+performAction(click, "loginButton");
+```
+
+Output:
+
+```text
+Performing action...
+Click on: loginButton
+```
+
+### How does it work?
+
+```text
+performAction(click, "loginButton")
+                  |
+                  v
+       callbackAction = click
+       element = "loginButton"
+                  |
+                  v
+       callbackAction(element)
+                  |
+                  v
+       click("loginButton")
+                  |
+                  v
+       Click on: loginButton
+```
+
+### Extending the example
+
+We can create other action functions:
+
+```javascript
+function click(element) {
+    console.log("Click:", element);
+}
+
+function fill(element) {
+    console.log("Fill:", element);
+}
+
+function getText(element) {
+    console.log("Get text:", element);
+}
+```
+
+Use the same generic function:
+
+```javascript
+function performAction(callbackAction, element) {
+    console.log("Performing action...");
+
+    callbackAction(element);
+}
+
+performAction(click, "loginButton");
+
+performAction(fill, "usernameField");
+
+performAction(getText, "welcomeMessage");
+```
+
+Output:
+
+```text
+Performing action...
+Click: loginButton
+
+Performing action...
+Fill: usernameField
+
+Performing action...
+Get text: welcomeMessage
+```
+
+This illustrates how one generic function can delegate different operations to callback functions.
+
+**Practical note:** These examples demonstrate callback design using `console.log()`. A real automation utility must also implement the actual browser interaction, element handling, waiting, and error handling.
+
+---
+
+## 8. Callback with an Object
+
+Your program also demonstrates passing an arrow function and an object to the same function. Pasted text
+
+### Example
+
+```javascript
+function getUserDetails(callback, userObj) {
+    console.log("Getting user details...");
+
+    callback(userObj);
+}
+
+getUserDetails((user) => {
+    console.log(user);
+}, {
+    name: "Komal",
+    age: 30
+});
+```
+
+### Output
+
+```text
+Getting user details...
+{ name: 'Komal', age: 30 }
+```
+
+### Explanation
+
+Consider this call:
+
+```javascript
+getUserDetails((user) => {
+    console.log(user);
+}, {
+    name: "Komal",
+    age: 30
+});
+```
+
+There are two arguments.
+
+**First argument:** The arrow function.
+
+```javascript
+(user) => {
+    console.log(user);
+}
+```
+
+This function is assigned to the `callback` parameter.
+
+**Second argument:** The object.
+
+```javascript
+{
+    name: "Komal",
+    age: 30
+}
+```
+
+This object is received by `userObj`.
+
+When the following line executes:
+
+```javascript
+callback(userObj);
+```
+
+The object is passed to the callback, and the callback receives it through the `user` parameter.
+
+### Execution diagram
+
+```text
+getUserDetails(callback, userObj)
+                |
+                v
+      callback = Arrow function
+      userObj = User object
+                |
+                v
+       callback(userObj)
+                |
+                v
+        user receives object
+                |
+                v
+          console.log(user)
+                |
+                v
+         Display user details
+```
+
+### Accessing individual properties
+
+You can also access individual properties:
+
+```javascript
+getUserDetails((user) => {
+    console.log("Name:", user.name);
+    console.log("Age:", user.age);
+}, {
+    name: "Komal",
+    age: 30
+});
+```
+
+Output:
+
+```text
+Getting user details...
+Name: Komal
+Age: 30
+```
+
+**Key takeaway:** A callback can receive numbers, strings, objects, arrays, or other values, depending on how it is called.
+
+---
+
+## 9. Callback Example from API Automation
+
+Your program uses callbacks to demonstrate a generic API-call function. Pasted text
+
+### Step 1: Create separate API functions
+
+```javascript
+function get() {
+    console.log("GET API");
+}
+
+function post() {
+    console.log("POST API");
+}
+
+function put() {
+    console.log("PUT API");
+}
+
+function deleteCall() {
+    console.log("DELETE API");
+}
+```
+
+These functions represent four different API operations.
+
+### Step 2: Create a generic function
+
+```javascript
+function performAPICall(callback) {
+    callback();
+}
+```
+
+This function accepts a callback and executes it.
+
+### Step 3: Call the generic function
+
+```javascript
+performAPICall(get);
+
+performAPICall(post);
+
+performAPICall(put);
+
+performAPICall(deleteCall);
+```
+
+Output:
+
+```text
+GET API
+POST API
+PUT API
+DELETE API
+```
+
+### Execution diagram
+
+```text
+          performAPICall()
+                  |
+       +----------+----------+
+       |          |          |
+       v          v          v
+      get()     post()      put()
+                             
+      deleteCall() can also
+      be supplied separately
+```
+
+More precisely, each invocation receives one callback and executes that callback.
+
+### What is the advantage?
+
+The generic function does not need separate logic for every operation.
+
+You can pass the operation you want to perform.
+
+This example only prints messages; it does not send actual HTTP requests. In real API automation, the callback could contain logic that performs an HTTP request.
+
+---
+
+## 10. Advantages of Callback Functions
+
+Based on the examples in your program, callbacks offer several benefits. Pasted text
+
+### 1. Code reusability
+
+You can reuse a generic function with different callbacks.
+
+For example:
+
+```javascript
+calculator(add, 10, 20);
+
+calculator(sub, 10, 5);
+```
+
+The same `calculator()` function supports different operations.
+
+### 2. Flexibility
+
+You can decide which operation to execute when calling a function.
+
+```javascript
+performAction(click, "loginButton");
+
+performAction(fill, "usernameField");
+```
+
+### 3. Less duplicated code
+
+Instead of writing a separate generic workflow for every operation, you can centralize common logic.
+
+### 4. Easier maintenance
+
+You can often modify an individual operation without changing the generic function, provided its interface remains compatible.
+
+### 5. Useful for automation utilities
+
+Callbacks allow you to supply different behavior to reusable functions, which can be helpful in JavaScript automation frameworks.
+
+### 6. Supports asynchronous programming
+
+Callbacks are also used with asynchronous operations, such as timers and event handlers. However, your current program mainly demonstrates synchronous callbacks.
+
+---
+
+## 11. Important Callback Concepts to Remember
+
+| Concept | Meaning | Example |
+|---|---|---|
+| Callback | A function passed to another function | `testing(print)` |
+| Callback parameter | The parameter that receives the function | `function testing(callback)` |
+| Function reference | Refers to a function without executing it | `testing(print)` |
+| Function invocation | Executes a function | `callback()` |
+| Anonymous function | A function without a name | `function() {}` |
+| Arrow function | A concise function syntax | `() => {}` |
+| Function expression | A function assigned to a variable | `let add = (a, b) => a + b` |
+| Multiple callbacks | Passing multiple functions to one function | `finding(coding, writing)` |
+| Callback arguments | Values passed to a callback | `callback(100, 200)` |
+| Generic function | A reusable function that delegates behavior to callbacks | `calculator(callback, a, b)` |
+
+### A common mistake
+
+Consider:
+
+```javascript
+function testing(callback) {
+    console.log("Hello");
+    callback();
+}
+
+function print() {
+    console.log("Hello World");
+}
+```
+
+**Correct:**
+
+```javascript
+testing(print);
+```
+
+**Incorrect for this intended use:**
+
+```javascript
+testing(print());
+```
+
+Why?
+
+`print()` executes immediately. Because `print()` does not return a function, it returns `undefined`.
+
+The `testing()` function then receives `undefined` as its argument and fails when it attempts to execute `callback()`.
+
+---
+
+## 12. Synchronous vs. Asynchronous Callbacks
+
+Your program introduces callbacks before moving on to asynchronous programming, promises, and `async/await`. Pasted text
+
+### Synchronous callback
+
+A synchronous callback executes as part of the current function's execution.
+
+```javascript
+function greet(callback) {
+    console.log("Hello");
+
+    callback();
+
+    console.log("Goodbye");
+}
+
+greet(() => {
+    console.log("I am a callback");
+});
+```
+
+Output:
+
+```text
+Hello
+I am a callback
+Goodbye
+```
+
+The callback executes before `greet()` proceeds to the next statement.
+
+### Asynchronous callback
+
+An asynchronous callback executes later, after an asynchronous operation or scheduled task reaches the appropriate point.
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Callback executed");
+}, 1000);
+
+console.log("End");
+```
+
+Output:
+
+```text
+Start
+End
+Callback executed
+```
+
+The callback is scheduled to execute after approximately one second.
+
+### Execution flow
+
+```text
+console.log("Start")
+         |
+         v
+Schedule setTimeout callback
+         |
+         v
+console.log("End")
+         |
+         v
+Timer completes
+         |
+         v
+Callback executes
+```
+
+**Important:** A callback is not necessarily asynchronous. Whether it executes synchronously or asynchronously depends on how the receiving function uses it.
+
+### Learning sequence
+
+Your program suggests the following learning order:
+
+1. Functions
+2. Callbacks
+3. Asynchronous programming with `setTimeout()`
+4. Callback hell
+5. Promises
+6. `async/await`
+
+This is a useful sequence because it builds from function fundamentals to asynchronous JavaScript.
+
+---
+
+# 13. Callback Interview Questions and Answers
+
+These questions are based on the concepts covered in your program.
+
+### Q1. What is a callback function?
+
+A callback is a function passed as an argument to another function so that the receiving function can execute it.
+
+Example:
+
+```javascript
+function testing(callback) {
+    callback();
+}
+
+function print() {
+    console.log("Hello");
+}
+
+testing(print);
+```
+
+### Q2. Why do we use callbacks?
+
+Callbacks help make functions reusable and flexible by allowing the caller to supply the operation that should be performed.
+
+### Q3. Can we pass an arrow function as a callback?
+
+Yes.
+
+```javascript
+function testing(callback) {
+    callback();
+}
+
+testing(() => {
+    console.log("Hello");
+});
+```
+
+### Q4. Can we pass an anonymous function as a callback?
+
+Yes.
+
+```javascript
+testing(function () {
+    console.log("Hello");
+});
+```
+
+Assuming `testing()` is defined to accept and execute a callback, this works correctly.
+
+### Q5. Can a callback accept parameters?
+
+Yes.
+
+```javascript
+function process(callback) {
+    callback(10, 20);
+}
+
+process((a, b) => {
+    console.log(a + b);
+});
+```
+
+Output:
+
+```text
+30
+```
+
+### Q6. Can we pass multiple callbacks to a function?
+
+Yes.
+
+```javascript
+function execute(first, second) {
+    first();
+    second();
+}
+
+execute(
+    () => console.log("First"),
+    () => console.log("Second")
+);
+```
+
+### Q7. What is the difference between `print` and `print()`?
+
+- `print` refers to the function.
+- `print()` executes the function.
+
+### Q8. Is an arrow function always required for a callback?
+
+No. Named functions, function expressions, anonymous functions, and arrow functions can all be used as callbacks.
+
+### Q9. What is a higher-order function?
+
+A higher-order function is a function that accepts another function as an argument, returns a function, or does both.
+
+For example, `calculator()` in your program is a higher-order function because it accepts a callback.
+
+### Q10. What is callback hell?
+
+Callback hell refers to deeply nested callbacks that can make code difficult to read, maintain, and handle errors in.
+
+Promises and `async/await` can help structure many asynchronous workflows more clearly.
+
+### Q11. Are callbacks used in Playwright and Cypress?
+
+Yes. JavaScript callbacks appear in test hooks, array methods, event handlers, and many framework APIs. Playwright and Cypress also use framework-specific APIs and execution models, so not every callback behaves identically.
+
+### Q12. What is the difference between synchronous and asynchronous callbacks?
+
+A synchronous callback executes during the current call's execution. An asynchronous callback executes later, when the relevant scheduled task or asynchronous operation reaches the point at which the callback can run.
+
+---
+
+# 14. Practice Programs
+
+Try solving these without looking at the answers first.
+
+### Practice 1: Basic callback
+
+Create two functions:
+
+- `welcome()` should accept a callback.
+- `message()` should print `"Welcome to JavaScript"`.
+
+Call `welcome()` by passing `message`.
+
+**Expected output:**
+
+```text
+Welcome to JavaScript
+```
+
+### Practice 2: Addition using a callback
+
+Create an `addition()` function that accepts a callback and two numbers.
+
+Pass an arrow function that adds the numbers.
+
+**Expected output:**
+
+```text
+30
+```
+
+### Practice 3: Multiple callbacks
+
+Create two functions:
+
+- `login()`
+- `logout()`
+
+Create a generic function called `executeAction()` that accepts a callback and executes it.
+
+Call it once with `login` and once with `logout`.
+
+**Expected output:**
+
+```text
+Login successful
+Logout successful
+```
+
+### Practice 4: Array callback
+
+Given this array:
+
+```javascript
+let numbers = [5, 10, 15, 20];
+```
+
+Use `map()` and a callback to multiply every element by 3.
+
+**Expected output:**
+
+```text
+[15, 30, 45, 60]
+```
+
+### Practice 5: Automation utility
+
+Create a function called `performAction()` that accepts:
+
+1. A callback
+2. An element name
+
+Create a `click()` function and pass it to `performAction()` with `"submitButton"`.
+
+**Expected output:**
+
+```text
+Clicking submitButton
+```
+
+---
+
+# 15. Quick Revision Sheet
+
+Before an interview or coding session, remember these points:
+
+1. **Callback:** A function passed to another function.
+2. **Passing a function:** `testing(print)`.
+3. **Executing a callback:** `callback()`.
+4. **Arrow callback:** `testing(() => console.log("Hello"))`.
+5. **Callback with values:** `callback(100, 200)`.
+6. **Multiple callbacks:** `finding(coding, writing)`.
+7. **Array callback:** `numbers.map((n) => n * 2)`.
+8. **Higher-order function:** A function that accepts or returns another function.
+9. **Synchronous callback:** Executes during the current function's execution.
+10. **Asynchronous callback:** Executes later through an asynchronous mechanism.
+11. **Callback hell:** Excessive nesting of callbacks in asynchronous code.
+12. **Promises and `async/await`:** Alternative tools for structuring asynchronous workflows.
+
+### The most important example to memorize
+
+```javascript
+function calculator(callback, a, b) {
+    console.log("Doing the calculation...");
+
+    return callback(a, b);
+}
+
+let add = (a, b) => a + b;
+
+let sub = (a, b) => a - b;
+
+console.log(calculator(add, 10, 20));
+
+console.log(calculator(sub, 100, 90));
+```
+
+**Why is this example important?**
+
+It demonstrates the three central ideas behind callbacks:
+
+- Passing a function as an argument.
+- Executing that function inside another function.
+- Reusing the same generic function for different operations.
+
+Once you understand this example, the other callback examples in your program become much easier to follow.
