@@ -3,34 +3,34 @@
  */
 
 /** Can we create the functions inside the objects? is it really possible?
- * yes 100% possible - we can create the function also inside the func
+ * yes 100% possible - we can create the function also inside the object
 */
-let emp ={
+let emp = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
     //remember that whenever you want to create the function inside the object then you don't need to write "function" keyword.
     //you can directly write the func like below, just with function name + parenthesis + curly braces
-    coding(){
+    coding() {
         //now here we want to access current object property 
-    /**
-     * for this whole current object - do the memory visulation - refere screenshot 1 
-     * object will be creatd inside the heap memory
-     * object will have "name,age,salary" [properties] + 1 function
-     * now the fun says I want to access this (this means a variable which is there inside the object) name property
-     * first of all can we access the "name" property - YES we can easily access it - but how will you access it?
-     * we can use it by using "this" keyword
-     */
-    console.log(this.name, 'is coding');
-    } 
+        /**
+         * for this whole current object - do the memory visulation - refere screenshot 1 
+         * object will be creatd inside the heap memory
+         * object will have "name,age,salary" [properties] + 1 function
+         * now the fun says I want to access this (this means a [variables("name,age,salary") which is there inside the object)name property
+         * first of all, can we access the "name" property - YES we can easily access it - but how will you access it?
+         * we can use it, by using "this" keyword
+         */
+        console.log(this.name, 'is coding');
+    }
 
 }
 
 //now lets access the properties of above object
 //we can access the "name/age/salary" properties without any problem and can print it on the console 
-console.log(emp.name,emp.age,emp.salary);
+console.log(emp.name, emp.age, emp.salary);
 
 //now how to access the coding property
 emp.coding();
@@ -38,24 +38,24 @@ emp.coding();
 console.log('-----------------------------------------');
 
 //can we create n number of func: YES
-let emp ={
+let emp1 = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
-    coding(){
-    console.log(this.name, 'is coding');
-    } ,
-    
+    coding() {
+        console.log(this.name, 'is coding');
+    },
+
     //we can access the current property using "object  reference name" as well
-    testing(){
-    console.log(emp.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+    testing() {
+        console.log(emp1.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
     }
 
 }
-emp.coding()
-emp.testing();
+emp1.coding()
+emp1.testing();
 
 console.log('----------------------------------');
 
@@ -63,115 +63,115 @@ console.log('----------------------------------');
  * we can supply the parameter also
  * and we can return as well
 */
-let emp ={
+let emp2 = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
-    coding(){
-    console.log(this.name, 'is coding');
-    } ,
-    
-    //we can access the current property using "object  reference name" as well
-    testing(){
-    console.log(emp.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+    coding() {
+        console.log(this.name, 'is coding');
     },
 
-    printData(x,y){
-        return x+y;
+    //we can access the current property using "object  reference name" as well
+    testing() {
+        console.log(emp2.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+    },
+
+    printData(x, y) {
+        return x + y;
     }
 
 }
-emp.coding();
-emp.testing();
-let r1 = emp.printData(100,200);
-console.log(r1);
+emp2.coding();
+emp2.testing();
+let r12 = emp2.printData(100, 200);
+console.log(r12);
 
 console.log('-------------------------------------');
 /**
  * can I create 1 anonymous fun without arrow function?
  */
 
-let emp ={
+let emp3 = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
-    coding(){
-    console.log(this.name, 'is coding');
-    } ,
-    
-    //we can access the current property using "object  reference name" as well
-    testing(){
-    console.log(emp.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+    coding() {
+        console.log(this.name, 'is coding');
     },
 
-    printData(x,y){
-        return x+y;
+    //we can access the current property using "object  reference name" as well
+    testing() {
+        console.log(emp3.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+    },
+
+    printData(x, y) {
+        return x + y;
     },
 
     //one anynomous function by using the "function" keyword and function has no name 
     //to call below func we need to give expression name
-    //but here we don't write "=" but we write ":" here while using the expression name
-    data:function(){ //we can call this function using "data"
+    //but here we don't write "=" but we write ":" here, while using the expression name
+    data: function () { //we can call this function using "data"
         console.log('hello', this.name);
     }
 
     //in the object we never write the "let/var/const" in the left hand side
 }
-emp.coding();
-emp.testing();
-let r1 = emp.printData(100,200);
-console.log(r1);
-emp.data();  
+emp3.coding();
+emp3.testing();
+let r13 = emp3.printData(100, 200);
+console.log(r13);
+emp3.data();
 
 console.log('-------------------------------------');
 /**
  * can I create 1 anonymous fun with arrow function?
  */
 
-let emp ={
+let emp4 = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
-    coding(){
-    console.log(this.name, 'is coding');
-    } ,
-    
-    //we can access the current property using "object  reference name" as well
-    testing(){
-    console.log(emp.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+    coding() {
+        console.log(this.name, 'is coding');
     },
 
-    printData(x,y){
-        return x+y;
+    //we can access the current property using "object  reference name" as well
+    testing() {
+        console.log(emp.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+    },
+
+    printData(x, y) {
+        return x + y;
     },
 
     //one anynomous function by using the "function" keyword and function has no name 
     //to call below func we need to give expression name
     //but here we don't write "=" but we write ":" here while using the expression name
-    data:function(){ //we can call this function using "data"
+    data: function () { //we can call this function using "data"
         console.log('hello', this.name);
     },
 
     //arrow fun is also an anonymous fun
-    reading: ()=>{
+    reading: () => {
         console.log('reading method...');
     }
 
     //in the object we never write the "let/var/const" in the left hand side. Even for the properties we have not used "let/var/const".
     //"let/var/const" will be used outside the object only 
 }
-emp.coding();
-emp.testing();
-let r1 = emp.printData(100,200);
-console.log(r1);
-emp.data();
-emp.reading();  
+emp4.coding();
+emp4.testing();
+let r3 = emp4.printData(100, 200);
+console.log(r13);
+emp4.data();
+emp4.reading();
 
 console.log('-----------------------------------------------');
 /** inside the arrow fun we can not use "this" keyword
@@ -182,47 +182,47 @@ console.log('-----------------------------------------------');
  * 
  */
 
-let emp ={
+let emp5 = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
-    coding(){
-    console.log(this.name, 'is coding');
-    } ,
-    
-    //we can access the current property using "object  reference name" as well
-    testing(){
-    console.log(emp.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+    coding() {
+        console.log(this.name, 'is coding');
     },
 
-    printData(x,y){
-        return x+y;
+    //we can access the current property using "object  reference name" as well
+    testing() {
+        console.log(emp.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+    },
+
+    printData(x, y) {
+        return x + y;
     },
 
     //one anynomous function by using the "function" keyword and function has no name 
     //to call below func we need to give expression name
     //but here we don't write "=" but we write ":" here while using the expression name
-    data:function(){ //we can call this function using "data"
+    data: function () { //we can call this function using "data"
         console.log('hello', this.name);
     },
 
     //arrow fun is also an anonymous fun
-    reading: ()=>{
-        console.log(this.name,'reading method...'); //TypeError: Cannot read properties of undefined (reading 'name')
-        console.log(emp.name,'reading method...');//uncommnt below and then run with this line - program will run sussfully as we have used "object reference name" insie the arrow fun to access the current object property
+    reading: () => {
+        console.log(this.name, 'reading method...'); //TypeError: Cannot read properties of undefined (reading 'name')
+        console.log(emp.name, 'reading method...');//uncommnt below and then run with this line - program will run sussfully as we have used "object reference name" insie the arrow fun to access the current object property
     }
 
     //in the object we never write the "let/var/const" in the left hand side. Even for the properties we have not used "let/var/const".
     //"let/var/const" will be used outside the object only 
 }
-emp.coding();
-emp.testing();
-let r1 = emp.printData(100,200);
-console.log(r1);
-emp.data();
-emp.reading();  
+emp5.coding();
+emp5.testing();
+let r6 = emp5.printData(100, 200);
+console.log(r6);
+emp5.data();
+emp5.reading();
 
 console.log('---------------------------------------');
 
@@ -233,55 +233,55 @@ console.log('---------------------------------------');
  * how many function do we have -5 [coding,testing,printData,data,reading]
  * and all the functions [coding,testing,printData,data] can access the all the properties using "this" keyword except the "arrow" function
  * refer - screenshot 2
- */ 
+ */
 
 /**
  * Can functions call each-other?
  * to call the function of current object we need to use "this" keyword
  */
-let emp ={
+let emp6 = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
-    coding(){
-    console.log(this.name, 'is coding');
-    } ,
-    
-    //we can access the current property using "object  reference name" as well
-    testing(){
-    console.log(emp.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
-    this.coding(); //to call the current object fun we need to use "this"
+    coding() {
+        console.log(this.name, 'is coding');
     },
 
-    printData(x,y){
-        return x+y;
+    //we can access the current property using "object  reference name" as well
+    testing() {
+        console.log(emp6.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+        this.coding(); //to call the current object fun we need to use "this"
+    },
+
+    printData(x, y) {
+        return x + y;
     },
 
     //one anynomous function by using the "function" keyword and function has no name 
     //to call below func we need to give expression name
     //but here we don't write "=" but we write ":" here while using the expression name
-    data:function(){ //we can call this function using "data"
+    data: function () { //we can call this function using "data"
         console.log('hello', this.name);
     },
 
     //arrow fun is also an anonymous fun
-    reading: ()=>{
-        console.log(this.name,'reading method...'); //TypeError: Cannot read properties of undefined (reading 'name')
-        console.log(emp.name,'reading method...');//uncommnt below and then run with this line - program will run sussfully as we have used "object reference name" insie the arrow fun to access the current object property
+    reading: () => {
+        //console.log(this.name, 'reading method...'); //TypeError: Cannot read properties of undefined (reading 'name')
+        console.log(emp6.name, 'reading method...');//uncommnt below and then run with this line - program will run sussfully as we have used "object reference name" insie the arrow fun to access the current object property
     }
 
     //in the object we never write the "let/var/const" in the left hand side. Even for the properties we have not used "let/var/const".
     //"let/var/const" will be used outside the object only 
 }
 
-emp.coding();
-emp.testing();
-let r1 = emp.printData(100,200);
-console.log(r1);
-emp.data();
-emp.reading();
+emp6.coding();
+emp6.testing();
+let r7 = emp6.printData(100, 200);
+console.log(r7);
+emp6.data();
+emp6.reading();
 
 console.log('------------------------------------------');
 /**
@@ -289,37 +289,37 @@ console.log('------------------------------------------');
  * IIFE have "return" value - if we are returning something
  */
 
-let emp ={
+let emp7 = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
-    coding(){
-    console.log(this.name, 'is coding');
-    } ,
-    
-    //we can access the current property using "object  reference name" as well
-    testing(){
-    console.log(emp.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
-    this.coding(); //to call the current object fun we need to use "this"
+    coding() {
+        console.log(this.name, 'is coding');
     },
 
-    printData(x,y){
-        return x+y;
+    //we can access the current property using "object  reference name" as well
+    testing() {
+        console.log(emp7.name, 'is coding'); //if we don't won't to use "this" keyword then we can directly use the "emp" here as well
+        this.coding(); //to call the current object fun we need to use "this"
+    },
+
+    printData(x, y) {
+        return x + y;
     },
 
     //one anynomous function by using the "function" keyword and function has no name 
     //to call below func we need to give expression name
     //but here we don't write "=" but we write ":" here while using the expression name
-    data:function(){ //we can call this function using "data"
+    data: function () { //we can call this function using "data"
         console.log('hello', this.name);
     },
 
     //arrow fun is also an anonymous fun
-    reading: ()=>{
-        console.log(this.name,'reading method...'); //TypeError: Cannot read properties of undefined (reading 'name')
-        console.log(emp.name,'reading method...');//uncommnt below and then run with this line - program will run sussfully as we have used "object reference name" insie the arrow fun to access the current object property
+    reading: () => {
+        console.log(this.name, 'reading method...'); //TypeError: Cannot read properties of undefined (reading 'name')
+        console.log(emp7.name, 'reading method...');//uncommnt below and then run with this line - program will run sussfully as we have used "object reference name" insie the arrow fun to access the current object property
     },
 
     //IIFE - will give error "Property assignment expected." 
@@ -344,7 +344,7 @@ console.log('------------------------------------------');
  * and then we can create the PageFunction  like - doLogin, createAccount, forgotPassword
  * 
  * if you understand page object model then can we write like below?
- * suppose we won't to design login page
+ * suppose we want to design login page
  * 
  */
 
@@ -358,15 +358,15 @@ let loginPage = {
     //now inside this object, can we create the function also as well? - here we are trying to do/acheive real time scenario
     //now what kind of function do we need to create for LoginPage?
 
-    doLogin(appUserName,appPassword){ // do login fun says you have to give me username and password
+    doLogin(appUserName, appPassword) { // do login fun says you have to give me username and password
         //now we are going to use locators to enter the username and password
     },
 
-    forgotPwd(){
+    forgotPwd() {
 
     },
 
-    getFooters(){
+    getFooters() {
 
     }
     //above all the function can use the properties by using "this" keyword
@@ -381,91 +381,91 @@ let loginPage = {
 
 let user = {
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
 
-     address: {
+    address: {
         flat: 101,
         apartment: "new apt",
         city: 'LA',
 
-        location:{
-                lat:12.33,
-                long:45.44,
+        location: {
+            lat: 12.33,
+            long: 45.44,
         }
     },
 
-    coding(){ 
-    console.log(user.address.location.lat, 'is coding');// by using the "user" object and "dot notaion" we can access the "lat" and "long"
-    console.log('address is ', this.address.location.lat); //here 'this' is representing current object so by using the "this" and "dot notaion" we can access the "lat" and "long" as well
-    console.log(this.address.location);//this will print both (lat and long)// lat and long will be printed in the form of object
-    } 
+    coding() {
+        console.log(user.address.location.lat, 'is coding');// by using the "user" object and "dot notaion" we can access the "lat" and "long"
+        console.log('address is ', this.address.location.lat); //here 'this' is representing current object so by using the "this" and "dot notaion" we can access the "lat" and "long" as well
+        console.log(this.address.location);//this will print both (lat and long)// lat and long will be printed in the form of object
+    }
 }
 user.coding();
 
 
 console.log("--------------------");
 
-let emp ={
+let emp8 = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
-    coding(){
-    console.log(this.name, 'is coding');
-    } ,
-    
-    testing(){
-    console.log(emp.name, 'is coding'); 
+    coding() {
+        console.log(this.name, 'is coding');
     },
 
-    printData(x,y){
-        return x+y;
+    testing() {
+        console.log(emp8.name, 'is coding');
     },
 
-    data:function(){ 
+    printData(x, y) {
+        return x + y;
+    },
+
+    data: function () {
         console.log('hello', this.name);
     },
 
     //arrow fun is also an anonymous fun
-    reading: ()=>{
+    reading: () => {
         console.log('reading method...');
     }
 }
-emp.coding();
-emp.testing();
-let r1 = emp.printData(100,200);
-console.log(r1);
-emp.data();
-emp.reading();  
+emp8.coding();
+emp8.testing();
+let r8 = emp8.printData(100, 200);
+console.log(r8);
+emp8.data();
+emp8.reading();
 
 //what will be the o/p if we write "emp.reading();" inside the console.log()?
-console.log(emp.reading()); //undefined // why because "emp.reading()" is not returning anything. 
+console.log(emp8.reading()); //undefined // why because "emp.reading()" is not returning anything. 
 
 //printData() is returning something, so try by writing "printData()" inside the "console.log"
-console.log(emp.printData(1,2)); //3
- //so you need to retun something from the fun if you want to print something by calling it inside the console.log
- //but is not a good practice
- //when you are calling fun then store its value in the variable then print it .
+console.log(emp8.printData(1, 2)); //3
+//so you need to retun something from the fun if you want to print something by calling it inside the console.log
+//but is not a good practice
+//when you are calling fun then store its value in the variable then print it .
 
 
- console.log("----------------------------");
+console.log("----------------------------");
 
- let emp ={
+let emp9 = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
-    coding(){
-    let name =  "dhaval"
-    console.log(this.name, 'is coding');//here "this.name" is referring to "object property"
-    console.log(name); //this is local variable of the coding 
-    } ,
+    coding() {
+        let name = "dhaval"
+        console.log(this.name, 'is coding');//here "this.name" is referring to "object property"
+        console.log(name); //this is local variable of the coding 
+    },
 }
-emp.coding();
+emp9.coding();
 //in the object everything in the scope 
 //here we don't have any access modifiers, because they are for the classes and not for the objects
 //so here inside the object we want to use, encapsulation or something then we can not use it here
@@ -491,19 +491,19 @@ emp.coding();
  * this concept is we have undoorsttod just for interview and for our undersanding
  */
 
-let emp ={
+let emp10 = {
 
     name: 'Shree',
-    age:30,
-    salary:12.33,
+    age: 30,
+    salary: 12.33,
 
-    coding(){
-    let name =  "dhaval"
-    console.log(this.name, 'is coding');//here "this.name" is referring to "object property"
-    console.log(name); //this is local variable of the coding 
-    } ,
+    coding() {
+        let name = "dhaval"
+        console.log(this.name, 'is coding');//here "this.name" is referring to "object property"
+        console.log(name); //this is local variable of the coding 
+    },
 }
-emp.coding();
+emp10.coding();
 
 
 /**
