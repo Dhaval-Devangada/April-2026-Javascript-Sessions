@@ -8,7 +8,7 @@
  * we can do the destructuring with that object and all
  */
 /**
- * Here we first create the class and then we will creae the object
+ * Here we first create the class and then we will create the object
  * what do you mean by class?
  * class is a blue print of all the objects or we can say  "a template of the object"
  * its a kind of category
@@ -21,7 +21,7 @@
  * 
  * human is class/human is a category
  * we all are object from the human class/categorty
- * so objec is a physical entity [because object will have it's own name,object will have it's own properties ]
+ * so object is a physical entity [because object will have it's own name,object will have it's own properties ]
  * class just define that how you can create the particular object
  * 
  * so far class is clear 
@@ -51,7 +51,7 @@
 
 /**
  * in every object programming language -
- * we alwatys define first the class 
+ * we always define first the class 
  * and then from class, we try to create the object
  */
 
@@ -139,7 +139,7 @@ class Employee {
     this.isActive = isActive;
 
     //by using "this" keyword , we can access the global variables 
-    //so clear pictuure of the constructor is saying that whenever someone is calling the constructor then you have to give me "name/age/salary/isActive"
+    //so clear picture of the constructor is saying that whenever someone is calling the constructor then you have to give me "name/age/salary/isActive"
     //then whatever the "name/age/salary/isActive" we give then that will be given to "global variable"
 
     //we can not do like below because it says local is equal to local variable. because gloabl variable is having same spealling and local is having the same spealing 
@@ -185,7 +185,7 @@ class Employee {
    */
 
   coding() {
-    console.log(this.name, ' is colding');
+    console.log(this.name, ' is coding');
   }
 
   //can we write function which "return"? - YES
@@ -221,7 +221,7 @@ class Employee {
    * There are total 3 things in the calss
    * 1. global/class variables
    * 2. consructor
-   * 3. acttions/methods
+   * 3. actions/methods
    */
 
   /**
@@ -243,7 +243,7 @@ class Employee {
 /**
  * create the object of the class using "new" keyword
  * when we create the object then immediately "constructor" of the class will be called
- * whilw we create the object at that time we need to supply required "value" as well
+ * while we create the object at that time we need to supply required "value" as well
  */
 
 //1st object
@@ -251,8 +251,8 @@ let emp = new Employee('Komal', 18, 10000, true); //here we are outside of the c
 //here its not like java "let Employee = new Employee('Komal',18, 10000,true)"
 //here "emp" is the reference variable of the above object 
 /**
- * This object will be created inside the heap memory and 4 photocopies of the varibale and all 5 mehods will be given to object which inside the heap.
- * To understand, we all are humans and we all have some common properties [2 hans, 2 eyes, 1 nose]
+ * This object will be created inside the heap memory and 4 photocopies of the varibale and all 5 methods will be given to object which is inside the heap.
+ * To understand, we all are humans and we all have some common properties [2 hands, 2 eyes, 1 nose]
  * so exactly same thing is here, whenever we create new born object then that object will have all the 4 properties [name,age,salary,isAcive] and all 5 methods [coding,reading,running,printing,add]
  * it's up to us that we want to define the value or not but all the 4 values and all 5 methods will be given to each and every objects
  * Tomorrow if we create 100 objects then all the objects will have all the 4 properties and all 5 methods and it's upto us that we want to give values or not.
@@ -265,6 +265,8 @@ let emp = new Employee('Komal', 18, 10000, true); //here we are outside of the c
 console.log(emp.name, emp.age, emp.salary, emp.isActive);
 //we can directly print the references as well. It will give us the complete picture. It will give us blueprint of the complete object.
 console.log(emp);
+console.log(Object.keys(emp)); //what is stored inside the object?
+console.log(Object.getOwnPropertyNames(Employee.prototype));//what is stored inside the class prototype?
 
 /**
  * all the 4 properties and all 5 methods will be given to object
@@ -288,13 +290,13 @@ console.log(t2);
 
 /**
  * without creating objects, you can not call these methods 
- * if you create the methods within the class then you have to create the object to access those objects.
+ * if you create the methods within the class then you have to create the object to access those methods.
  */
 
 
 //in below object we don't want to give any value. so what will be the output?
 let emp1 = new Employee();
-console.log(emp1.name, emp1.age, emp1.salary, emp1.isActive);//undefined undefined undefined undefined //because we are not pasing anything //in JSVA it gives the default values 
+console.log(emp1.name, emp1.age, emp1.salary, emp1.isActive);//undefined undefined undefined undefined //because we are not pasing anything //in JAVA it gives the default values 
 
 console.log("===============================");
 
@@ -315,7 +317,7 @@ console.log(emp3.name);//null.name // then we are saying emp3m, give me your nam
 //Error is: TypeError: Cannot read properties of null (reading 'name')
 //now whenever garbage will come inside the heap then it will destroy the object, which has no reference , which has null reference and which has undefine reference as well.
 //so here object does not have any reference so it will be destroyed by GC
-//so during coding we need to make sure that our should not start pointing to null, otherwise it will start giving me error and also it will be eligible for GC as well
+//so during coding we need to make sure that our object reference should not start pointing to null, otherwise it will start giving me error and also it will be eligible for GC as well
 
 //Before running below program please commnet above 
 let emp4 = new Employee('Ram', 30, 23.33, true); //here another object will be created inside the heap > reference name of this object is "emp3" > object will have all the properties and methods as well > here we have assigned all the values as well

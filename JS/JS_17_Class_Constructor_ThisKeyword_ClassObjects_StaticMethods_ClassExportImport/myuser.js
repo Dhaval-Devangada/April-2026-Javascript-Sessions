@@ -46,13 +46,13 @@ console.log(u1); //we can print the object by using object reference
  * how many global variables will be given to that object?
  * We have not created any global variable because constructor will help me out 
  * so constructor says that you are already writing these variables "this.name=name,this.age=age,this.salary=salary,this.isActive=isActive" inside the constructor
- * so I will create the copy of those varibale inside the object, you don't need to dfine/write it at the class level 
- * so objec will automatically get the 4 global variables
+ * so I will create the copy of those varibale inside the object, you don't need to define/write it at the class level 
+ * so objecj will automatically get the 4 global variables
  * 
  * suppose tomorrow we have 10 variables, and if we write all those 10 variables then it looks ugly 
  * so now we can minimize or remove that part by just creating the "constructor" directly 
  * so in JS we can eliminate to writing "class variables/global variables"
- * we just directly create the constructor and write the our global variables on lefet hand side and it will understand automatically
+ * we just directly create the constructor and write the our global variables on left hand side and it will understand automatically
  */
 
 
@@ -78,7 +78,7 @@ console.log('=====================================');
 
 
 /** Can we oveload the default constructor? - NO - It will give error 
- *  Overload means, can we create one more constructor with the Parameter?
+ *  Overload means, can we create one more constructor with the diffrent Parameter?
  */
 
 class Animal {

@@ -23,7 +23,7 @@ console.log(emp.name);
  * only static property will be stored inside the CMA
  * and for each static property will have identifier/meta data associated with it 
  * so that CMA can identify that which static property is belong to which class 
- * Its not like that classes are also available in the "CMA"  that why we are able to access it using class name
+ * Its not like that classes are also available in the "CMA"  that's why we are able to access it using class name
  */
 
 /**
@@ -44,11 +44,11 @@ console.log(emp.name);
 class test {
     name;
     age;
-    //nmo constructor?
+    //no constructor?
 }
 
 let t1 = new test(); //object will be created inside the heap
-t1.name = "Komal"; //now we ned to assign the value like this 
+t1.name = "Komal"; //now we need to assign the value like this 
 console.log(t1.name);
 //instead of writing 3 lines/multiple lines , we can assign/directly write the values in the constructor.
 
