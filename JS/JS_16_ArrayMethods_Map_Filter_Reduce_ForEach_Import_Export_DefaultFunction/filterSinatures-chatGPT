@@ -1,0 +1,78 @@
+The main difference is the return type of the callback:
+
+- `=> value is number` → TypeScript **Type Predicate**.
+- `=> unknown` → Callback can return a value of any type, but TypeScript treats it as `unknown`.
+
+Let's compare both signatures.
+
+## **1. First signature**
+
+```
+filter(
+    predicate: (value: number, index: number, array: number[]) => value is number,
+    thisArg?: any
+): number[]
+```
+
+`value is number` is called a **Type Predicate**.
+
+It tells TypeScript that when the predicate returns `true`, the value is a number.
+
+This is particularly useful when filtering arrays containing multiple data types.
+
+## **2. Second signature**
+
+```
+filter(
+    predicate: (value: number, index: number, array: number[]) => unknown,
+    thisArg?: any
+): number[]
+```
+
+Here, `unknown` means the callback can return a value of any type.
+
+However, `filter()` evaluates the returned value using JavaScript truthiness:
+
+- Truthy value → Keep the element.
+- Falsy value → Remove the element.
+
+## **3. Practical comparison**
+
+```
+let numbers = [1, 2, 3, 4, 5];
+
+// Using filter
+let result = numbers.filter((value) => value % 2 === 0);
+
+console.log(result);
+```
+
+Output:
+
+```
+[2, 4]
+```
+
+Here, `value % 2 === 0` returns `true` or `false`.
+
+Both signature styles can accommodate ordinary Boolean-returning predicates.
+
+## **4. Difference at a glance**
+
+| Feature                   | `value is number` | `unknown`                                    |
+| ------------------------- | ----------------- | -------------------------------------------- |
+| Meaning                   | Type predicate    | Any returned value                           |
+| Purpose                   | Type narrowing    | General callback return                      |
+| Returns true/false?       | Yes               | Not necessarily                              |
+| TypeScript type narrowing | Yes               | No additional narrowing from the return type |
+| Used by filter            | Yes               | Yes                                          |
+
+**Important note:** These signatures are TypeScript overloads, not two different JavaScript implementations of `filter()`.
+
+### **Remember for your notes**
+
+- `value is number` → TypeScript type predicate.
+- `unknown` → Callback return type is not restricted to Boolean.
+- `filter()` → Keeps elements when the callback result is truthy.
+
+**One important distinction:** In your example, the array is already `number[]`, so the `value is number` type predicate doesn't provide much additional benefit. Its real usefulness appears when filtering mixed-type arrays.

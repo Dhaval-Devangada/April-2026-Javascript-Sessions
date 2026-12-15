@@ -1,0 +1,233 @@
+# **JavaScript Array Methods –&#x20;**`forEach()`**&#x20;vs&#x20;**`map()`
+
+## **1. forEach() – Method Signature**
+
+```
+(method) Array<T>.forEach(
+    callbackfn: (value: T, index: number, array: T[]) => void,
+    thisArg?: any
+): void
+```
+
+**How to read the signature:**
+
+| Signature       | Meaning                                  |
+| --------------- | ---------------------------------------- |
+| `Array<T>`      | Array of any specified data type         |
+| `forEach()`     | Method name                              |
+| `callbackfn`    | Callback function passed as an argument  |
+| `value: T`      | Current element                          |
+| `index: number` | Index of current element                 |
+| `array: T[]`    | Original array                           |
+| `=> void`       | Callback does not return a value         |
+| `thisArg?: any` | Optional value of `this` inside callback |
+| `): void`       | `forEach()` itself returns undefined     |
+
+**Example:**
+
+```
+let numbers = [1, 2, 3, 4, 5];
+
+numbers.forEach((value, index, array) => {
+    console.log(value);
+    console.log(index);
+    console.log(array);
+});
+```
+
+**Important:**
+
+- `forEach()` works with numbers, strings, objects, etc.
+- Callback parameters are automatically provided.
+- You can use one, two, or all three parameters.
+- It does not create a new array.
+
+## **2. map() – Method Signature**
+
+```
+(method) Array<T>.map<U>(
+    callbackfn: (value: T, index: number, array: T[]) => U,
+    thisArg?: any
+): U[]
+```
+
+**How to read the signature:**
+
+| Signature       | Meaning                                         |
+| --------------- | ----------------------------------------------- |
+| `Array<T>`      | Original array                                  |
+| `map<U>()`      | Creates a new array                             |
+| `value: T`      | Current element                                 |
+| `index: number` | Current element's index                         |
+| `array: T[]`    | Original array                                  |
+| `=> U`          | Callback returns a value of type U              |
+| `): U[]`        | Returns a new array containing callback results |
+
+**Example:**
+
+```
+let numbers = [1, 2, 3, 4, 5];
+
+let result = numbers.map((value) => {
+    return value * 2;
+});
+
+console.log(result);
+
+// [2, 4, 6, 8, 10]
+```
+
+## **3. forEach() vs map()**
+
+| Feature                  | forEach()         | map()             |
+| ------------------------ | ----------------- | ----------------- |
+| Iterates each element    | Yes               | Yes               |
+| Accepts callback         | Yes               | Yes               |
+| Callback parameters      | 3                 | 3                 |
+| Creates new array        | No                | Yes               |
+| Returns                  | `undefined`       | New array         |
+| Callback return value    | Ignored           | Used              |
+| Main purpose             | Perform actions   | Transform data    |
+| Modifies original array? | Not automatically | Not automatically |
+
+## **4. Important difference with examples**
+
+**forEach():**
+
+```
+let num = [1, 2, 3];
+
+let result = num.forEach((e) => {
+    return e * 2;
+});
+
+console.log(result); // undefined
+```
+
+**map():**
+
+```
+let num = [1, 2, 3];
+
+let result = num.map((e) => {
+    return e * 2;
+});
+
+console.log(result); // [2, 4, 6]
+```
+
+**Remember for interviews**
+
+- `forEach()` → Execute an operation on every element.
+- `map()` → Transform every element and return a new array.
+
+**Key difference:** `forEach()` returns `undefined`, whereas `map()` returns a new array.
+
+
+=============================================================================================
+
+
+Good question! The important thing to understand is that `forEach()`**&#x20;does not store the results of its operations in a new array.**
+
+Let's understand your example.
+
+### **1. Your current code**
+
+```
+let num3 = [1, 2, 3, 4, 5];
+
+num3.forEach((e) => console.log(e * 2));
+
+console.log(num3);
+```
+
+**Output:**
+
+```
+2
+4
+6
+8
+10
+
+[1, 2, 3, 4, 5]
+```
+
+Why?
+
+- `console.log(e * 2)` only prints the multiplied value.
+- It doesn't update the original array.
+- `forEach()` doesn't create a new array.
+- Therefore, `num3` remains unchanged.
+
+### **2. How to get a new array using forEach()**
+
+You need to create an empty array and push the calculated values into it.
+
+```
+let num3 = [1, 2, 3, 4, 5];
+
+let result = [];
+
+num3.forEach((e) => {
+    result.push(e * 2);
+});
+
+console.log(result);
+```
+
+**Output:**
+
+```
+[2, 4, 6, 8, 10]
+```
+
+Here:
+
+1. Create an empty array `result`.
+2. `forEach()` iterates through `num3`.
+3. Multiply each element by 2.
+4. `push()` adds the calculated value into `result`.
+
+### **3. What if you want to update the original array?**
+
+You can use the index parameter.
+
+```
+let num3 = [1, 2, 3, 4, 5];
+
+num3.forEach((e, index) => {
+    num3[index] = e * 2;
+});
+
+console.log(num3);
+```
+
+**Output:**
+
+```
+[2, 4, 6, 8, 10]
+```
+
+### **4. Which approach should you use?**
+
+| Requirement                      | Recommended method     |
+| -------------------------------- | ---------------------- |
+| Just print values                | `forEach()`            |
+| Create a new transformed array   | `map()`                |
+| Create a new array using forEach | `forEach()` + `push()` |
+| Update original array            | `forEach()` + index    |
+
+**My recommendation:** If your requirement is simply to multiply every element and get a new array, use `map()`.
+
+```
+let num3 = [1, 2, 3, 4, 5];
+
+let result = num3.map(e => e * 2);
+
+console.log(result);
+```
+
+Output: `[2, 4, 6, 8, 10]`
+
+**One-line interview answer:** `forEach()` is used for iteration and executing operations, whereas `map()` is used for transforming elements and collecting the returned values into a new array.

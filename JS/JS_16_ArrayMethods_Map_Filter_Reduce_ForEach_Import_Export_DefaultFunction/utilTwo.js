@@ -4,7 +4,7 @@
 
 //we can have only one default function in a JS file
 //will not be part of object destructuring
-export default function coding(){
+export default function coding() {
     console.log('coding');
 }
 
@@ -20,11 +20,11 @@ export default function coding(){
 
 const PI = 3.14;
 
-function driving(){
+function driving() {
     console.log("driver is driving");
 }
 
-function print(){
+function print() {
     console.log('printing');
 }
 
@@ -60,9 +60,9 @@ function print(){
 // let userName = "komal"
 // export default userName;
 
-//we can write onnly one export in js file. so we need to decide that we want to use "default" with the "function" or with the "variable"
+//we can write only one "default" in js file. so we need to decide that we want to use "default" with the "function" or with the "variable"
 
-export {PI,driving,print} // here we have not written "coding" in export object destructuring
+export { PI, driving, print } // here we have not written "coding" in export object destructuring
 
 
 //in PW we will not create any variable with the "default" - this is just for the interview purpose

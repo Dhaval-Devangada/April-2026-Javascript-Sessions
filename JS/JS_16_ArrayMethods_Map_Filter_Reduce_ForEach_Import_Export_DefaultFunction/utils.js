@@ -3,10 +3,10 @@
  */
 export const PI = 3.14;
 
-export function driving(){
+export function driving() {
     console.log("driver is driving");
 }
-export function print(){
+export function print() {
     console.log('printing');
 }
 /**
@@ -49,7 +49,7 @@ export function print(){
  * in app.js how many values are destructuring with the help of import? - 2
  * it is mendetory to use all of the exported values - NO - it is up to us - we can do like below as well
  * 
- * import {x} from 'utils.js'; // form util.js we are doing 2 exports but "importing" only 1
+ * import {x} from 'utils.js'; // from util.js we are doing 2 exports but "importing" only 1
  * 
  * which js concept is being used in "export" and "import" - Object Destructuring
  * 

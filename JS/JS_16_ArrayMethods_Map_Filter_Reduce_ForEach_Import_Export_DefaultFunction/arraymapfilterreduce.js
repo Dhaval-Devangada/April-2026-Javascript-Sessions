@@ -18,8 +18,8 @@ A function that accepts up to three arguments. The map method calls the callback
 Calls a defined callback function on each element of an array, and returns an array that contains the results.
  */
 
-let num = [1,2,3,4,5];
-let numNum = num.map((e)=>{
+let num = [1, 2, 3, 4, 5];
+let numNum = num.map((e) => {
     /**
      * map func says that "e", you go to each and every element in the array
      * then we say 
@@ -30,16 +30,18 @@ let numNum = num.map((e)=>{
      * conclusion : "e" you multiply each and every element by 2 
      */
 
-    e*2;
+    e * 2;   //return e*2;
 });
-console.log(numNum);
+console.log(numNum);//[ undefined, undefined, undefined, undefined, undefined ]
+//Since JavaScript functions return undefined by default when there is no explicit return, map() creates an array of undefined values.
 
-let newNumTwo = num.map(e=>e*2)
+console.log('----------------------');
+let newNumTwo = num.map(e => e * 2)
 console.log(newNumTwo);
 
 
-let numSquare = [1,2,3,4,5];
-let newNum= numSquare.map(e=>e*e);
+let numSquare = [1, 2, 3, 4, 5];
+let newNum = numSquare.map(e => e * e);
 console.log(newNum);//[ 1, 4, 9, 16, 25 ]
 
 /**
@@ -55,17 +57,17 @@ console.log(newNum);//[ 1, 4, 9, 16, 25 ]
  */
 
 //in below example, without changing anything in the existing array, transform each and every element to upparcase
-let empNames = ['Uday', 'nitin','Tom','Naveen','Poonam'];
-let namesUpper = empNames.map(e=>e.toUpperCase());//here "e=>e.toUpperCase()" is a callback fun. and that callback fun is working like an argument for the "map" func
+let empNames = ['Uday', 'nitin', 'Tom', 'Naveen', 'Poonam'];
+let namesUpper = empNames.map(e => e.toUpperCase());//here "e=>e.toUpperCase()" is a callback fun. and that callback fun is working like an argument for the "map" func
 console.log(empNames);//there is no change in exising array
 console.log(namesUpper);//new array got created after the manipulation
 
 //give me the all the odd/even number from the array
 //
-let numList = [1,2,3,4,5,6,7,8,9,10];
-numList.forEach((e)=>{
+let numList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+numList.forEach((e) => {
 
-    if(e%2===0){
+    if (e % 2 === 0) {
         console.log(e);
     }
 })
@@ -73,11 +75,11 @@ numList.forEach((e)=>{
 //"forEach()" returns "void"
 //Perform the specified action for each element in an array just for the iteration purpose.
 //so we use the "forEach" loop just for the normal iteration
-//but i want do some maipulation/transform each an every element and i really want to get a new array then in that i will start using map.
+//but i want do some maipulation/transform each an every element and i really want to get a new array then in that case i will start using map.
 
 //below will
-let numListTwo = [1,2,3,4,5,6,7,8,9,10];
-let evenNum = numListTwo.map(e=>e%2===0)
+let numListTwo = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+let evenNum = numListTwo.map(e => e % 2 === 0)
 console.log(evenNum);
 
 /**
@@ -119,10 +121,10 @@ Number of elements remains the same
 //if filter methods dosen't satify the criteria then it will "return" => same size of array or less than same size of array
 
 //give me all the numbers which are greater than 30
-let numbers = [10,25,30,45,50,60];
-let graThan30 = numbers.filter(e=>e>30); 
+let numbers = [10, 25, 30, 45, 50, 60];
+let graThan30 = numbers.filter(e => e > 30);
 console.log(graThan30);
-//"e" you go to each and every element in he array 
+//"e" you go to each and every element in the array 
 //then "e>30" which the condition
 //so we are saying that "e" you go to each and every element in the array, and collect all the elements which are greater than 30 
 /**
@@ -139,6 +141,11 @@ Returns the elements of an array that meet the condition specified in a callback
 filter(predicate: (value: number, index: number, array: number[]) => unknown, thisArg?: any): number[]
 A function that accepts up to three arguments. The filter method calls the predicate function one time for each element in the array.
 Returns the elements of an array that meet the condition specified in a callback function.
+
+
+The main difference is the return type of the callback:
+- => value is number → TypeScript Type Predicate.
+- => unknown → Callback can return a value of any type, but TypeScript treats it as unknown.
  */
 
 /**
@@ -149,14 +156,14 @@ console.log(typeof graThan30);//object //type of graThan30 is object because all
 
 
 /** from given array try to create a new array which hold only even numbers */
-let numbersTwo = [10,25,30,45,50,60];
-let evenNumFiltered=numbersTwo.filter(e=>e%2===0);//here "filter" is basis on what ==> it basis on "e%2===0" or filter out the array on the basis of "e%2===0"
+let numbersTwo = [10, 25, 30, 45, 50, 60];
+let evenNumFiltered = numbersTwo.filter(e => e % 2 === 0);//here "filter" is basis on what ==> it basis on "e%2===0" or filter out the array on the basis of "e%2===0"
 console.log(evenNumFiltered);
 
 /** from given array try to create a new array which hold only odd numbers */
 /** from given array try to create a new array which hold only even numbers */
-let numbersThree = [10,25,30,45,50,60];
-let oddNum=numbersThree.filter(e => e%2 !== 0);
+let numbersThree = [10, 25, 30, 45, 50, 60];
+let oddNum = numbersThree.filter(e => e % 2 !== 0);
 console.log(oddNum);
 
 /**
@@ -166,13 +173,13 @@ console.log(oddNum);
  * and each and every ball is having some different colour[blue/red/green/black/white]
  * now filter it out and give me only those balls which are having blue colour
  * so what will happen that after  the filteration process we will have a new container which are having onbly blue colour balls only
- * before the the filteration process container size/array size wass 100 and after the filteration process container/array size is 5 
+ * before the filteration process container size/array size wass 100 and after the filteration process container/array size is 5 
  * so here existing array/existing container did not get impacted
  * 
- * we again cal filter the newly created array/container[which are having blue colour] based on some condition
+ * we again call filter the newly created array/container[which are having blue colour] based on some condition
  * like give me only those balls which are having specific dimension
  * like give me only those balls which are having specific radious /radious > 5
- * so inabove case we will again have a new array
+ * so in above case we will again have a new array
  * 
  * so we just keep filtering it out 
  * 
@@ -188,18 +195,18 @@ console.log(oddNum);
  * From the below employee array give me the name where length of the employee name is greater than 3 
  */
 
-let empNamesTwo = ['Uday', 'nitin','Tom','Naveen','Poonam','om'];
-let longNames = empNamesTwo.filter((e)=>e.length>3)//supply "e" on the right hand side, and what will be our condition => "e" you go to each and every element and capture it's length and if it's >3 then only you have to capture it.
+let empNamesTwo = ['Uday', 'nitin', 'Tom', 'Naveen', 'Poonam', 'om'];
+let longNames = empNamesTwo.filter((e) => e.length > 3)//supply "e" on the right hand side, and what will be our condition => "e" you go to each and every element and capture it's length and if it's >3 then only you have to capture it.
 console.log(longNames);//[ 'Uday', 'nitin', 'Naveen', 'Poonam' ]
 
 //can we do multiple filteration process?
-let producData = ['apple mackbook','apple iph','samsung galaxy','cannon','apple air'] //5
+let producData = ['apple mackbook', 'apple iph', 'samsung galaxy', 'cannon', 'apple air'] //5
 //give me all the products which are starting with apple
-let finalProd = producData.filter((e)=>e.startsWith("apple")) //[ 'apple mackbook', 'apple iph', 'apple air' ] //3
-                        //now give me only those products where "iphone" is available
-                        .filter((e)=>e.includes('iph'))  // here filter will be applied to above array which is already filtered // [ 'apple iph' ] //1
-                        //now convert the "iph" into 'iphone' // [ 'apple iph' ] => convert it/transform to "apple iphone"
-                        .map((e) =>e.replace('iph','iphone'))//1 - transformation
+let finalProd = producData.filter((e) => e.startsWith("apple")) //[ 'apple mackbook', 'apple iph', 'apple air' ] //3
+    //now give me only those products where "iphone" is available
+    .filter((e) => e.includes('iph'))  // here filter will be applied to above array which is already filtered // [ 'apple iph' ] //1
+    //now convert the "iph" into 'iphone' // [ 'apple iph' ] => convert it/transform to "apple iphone"
+    .map((e) => e.replace('iph', 'iphone'))//1 - transformation
 console.log(finalProd);
 
 //above manupulation will not impact the original product array
@@ -230,12 +237,12 @@ console.log(producData);
 //reduce: Combine everything into ONE value
 //It means it will return a single value
 
-let numData = [10,20,30,40,50];// and we need sum of all the elements
-let total = numData.reduce((sum,n)=>sum=sum+n,0);  //
-console.log(total);
+let numData = [10, 20, 30, 40, 50];// and we need sum of all the elements
+let total = numData.reduce((sum, n) => sum = sum + n, 0);  //
+console.log(total);//10,30,60,100,150
 
 /**
- * here we need to variable why?
+ * here we need two variable why?
  * one is to hold the sum of all the values 
  * and one is , to iterate the array 
  * 
@@ -248,7 +255,7 @@ console.log(total);
  */
 
 /**
- * reduce(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number): number
+ * (method) Array<number>.reduce(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number, initialValue: number): number
  * "reduce" accepts the "callbackfn" - It means it accepts the "arrow fun" as an argument
  * inside the reduce fun -> we will create the arrow function
  * arrow fun says you have to give me two variables here 
@@ -269,35 +276,35 @@ console.log(total);
  * and then we have written "formula to do the sum"
  * and then we are saying the "initial value of the sum"
  * It is not mendetory to write the "initial value "
- * but it is alwayts a good practice to write inital value 
+ * but it is always a good practice to write inital value 
  * 
  * we can acheive exact same thing with the normal "for" loop as well
  * 
  */
 
 //print below entire array on the console with the space , without comma and seprator
-let producDataOne = ['apple mackbook','apple iph','samsung galaxy','cannon','apple air']
-let finalVal=producDataOne.reduce((result,e)=> result+e,"")
+let producDataOne = ['apple mackbook', 'apple iph', 'samsung galaxy', 'cannon', 'apple air']
+let finalVal = producDataOne.reduce((result, e) => result + e, "") //apple mackbookapple iphsamsung galaxycannonapple air
 console.log(finalVal);//apple mackbookapple iphsamsung galaxycannonapple air
 
 //in below example we are writing initial value as " " [space]
-let producDataTwo = ['apple mackbook','apple iph','samsung galaxy','cannon','apple air']
-let finalValOne=producDataTwo.reduce((result,e)=> result+e," ")
+let producDataTwo = ['apple mackbook', 'apple iph', 'samsung galaxy', 'cannon', 'apple air']
+let finalValOne = producDataTwo.reduce((result, e) => result + e, " ")
 console.log(finalValOne);// apple mackbookapple iphsamsung galaxycannonapple air
 
 //in below example we are writing initial value as "-"
-let producDataThree = ['apple mackbook','apple iph','samsung galaxy','cannon','apple air']
-let finalValTwo=producDataThree.reduce((result,e)=> result+e,"-")
+let producDataThree = ['apple mackbook', 'apple iph', 'samsung galaxy', 'cannon', 'apple air']
+let finalValTwo = producDataThree.reduce((result, e) => result + e, "-")
 console.log(finalValTwo);//-apple mackbookapple iphsamsung galaxycannonapple air
 
 //in below example we are not writing initial value
-let producDataFour = ['apple mackbook','apple iph','samsung galaxy','cannon','apple air']
-let finalValThree=producDataFour.reduce((result,e)=> result+e)
+let producDataFour = ['apple mackbook', 'apple iph', 'samsung galaxy', 'cannon', 'apple air']
+let finalValThree = producDataFour.reduce((result, e) => result + e)
 console.log(finalValThree);//apple mackbookapple iphsamsung galaxycannonapple air
 
 
-let producDataFive = ['apple mackbook','apple iph','samsung galaxy','cannon']
-let finalValFive=producDataFive.reduce((result,e)=> result + e + " ", "Auto")
+let producDataFive = ['apple mackbook', 'apple iph', 'samsung galaxy', 'cannon']
+let finalValFive = producDataFive.reduce((result, e) => result + e + " ", "Auto")
 console.log(finalValFive);//Autoapple mackbook apple iph samsung galaxy cannon 
 /**
  * "reduce" func is not that important 
@@ -318,7 +325,6 @@ console.log(finalValFive);//Autoapple mackbook apple iph samsung galaxy cannon
  * Thsese are the array functions and 
  * each and every func will take what 
  * arrow func /call back 
- * why arrow func?
  */
 
 /**

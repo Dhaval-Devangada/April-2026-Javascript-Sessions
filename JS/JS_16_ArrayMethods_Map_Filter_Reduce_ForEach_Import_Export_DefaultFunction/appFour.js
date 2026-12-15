@@ -2,7 +2,7 @@
  * Program 12
  */
 
-//I don't wan to write lengtht desructuring with comma separated  "import running, {PI as MyPI,driving, print as doPrint} from './utilThree.js'"
+//I don't want to write lengthy desructuring with comma separated  "import running, {PI as MyPI,driving, print as doPrint} from './utilThree.js'"
 //we can simply use the "star" concept here
 
 import running, * as MyUtil from './utilFour.js'

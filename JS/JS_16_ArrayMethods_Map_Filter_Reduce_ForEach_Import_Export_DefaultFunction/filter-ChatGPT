@@ -1,0 +1,92 @@
+**Predicate** means a function that checks a condition and returns a Boolean value (`true` or `false`).
+
+In simple words:
+
+A predicate is a **condition-checking function**.
+
+## **1. Understand your filter() signature**
+
+```
+filter(
+    predicate: (value: number, index: number, array: number[]) => value is number,
+    thisArg?: any
+): number[]
+```
+
+Let's break it down:
+
+| Signature            | Meaning                              |
+| -------------------- | ------------------------------------ |
+| `filter()`           | Method name                          |
+| `predicate`          | Condition-checking callback function |
+| `value: number`      | Current element                      |
+| `index: number`      | Current element's index              |
+| `array: number[]`    | Original array                       |
+| `=> value is number` | TypeScript type predicate            |
+| `thisArg?: any`      | Optional `this` value                |
+| `): number[]`        | Returns a new number array           |
+
+**Note:** `value is number` is TypeScript's type-predicate syntax. It tells TypeScript that the value is a number when the condition is true. In your ordinary JavaScript filtering examples, think of the callback as returning `true` or `false`.
+
+## **2. Practical example**
+
+```
+let numbers = [1, 2, 3, 4, 5, 6];
+
+let evenNumbers = numbers.filter((value) => {
+    return value % 2 === 0;
+});
+
+console.log(evenNumbers);
+```
+
+Output:
+
+```
+[2, 4, 6]
+```
+
+How does it work?
+
+| Value | Predicate condition | Result | Action |
+| ----- | ------------------- | ------ | ------ |
+| 1     | `1 % 2 === 0`       | false  | Reject |
+| 2     | `2 % 2 === 0`       | true   | Keep   |
+| 3     | `3 % 2 === 0`       | false  | Reject |
+| 4     | `4 % 2 === 0`       | true   | Keep   |
+| 5     | `5 % 2 === 0`       | false  | Reject |
+| 6     | `6 % 2 === 0`       | true   | Keep   |
+
+## **3. How to understand the documentation?**
+
+Your documentation says:
+
+"A function that accepts up to three arguments. The filter method calls the predicate function one time for each element in the array."
+
+Read it like this:
+
+1. `filter()` accepts a callback function called `predicate`.
+2. It executes that function for every array element.
+3. The predicate checks a condition.
+4. If the condition returns `true`, the element is included.
+5. If the condition returns `false`, the element is excluded.
+
+## **4. Remember these definitions**
+
+| Term           | Meaning                                                   |
+| -------------- | --------------------------------------------------------- |
+| Callback       | A function passed as an argument to another function      |
+| Predicate      | A function that checks a condition and returns true/false |
+| Iteration      | Going through elements one by one                         |
+| Transformation | Changing the value of an element                          |
+| Filtering      | Selecting elements based on a condition                   |
+
+Interview notes
+
+**Predicate = Condition checker**
+
+- `forEach()` → Executes an operation.
+- `map()` → Transforms elements.
+- `filter()` → Uses a predicate to select elements.
+
+**Easy way to remember:** Predicate decides whether an element should stay in the filtered array.

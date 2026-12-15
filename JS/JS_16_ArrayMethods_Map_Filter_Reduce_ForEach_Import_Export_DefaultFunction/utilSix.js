@@ -8,6 +8,6 @@
 // export default userName;
 
 //To check the rename of the "default function" test below
-export default function logo(){
+export default function logo() {
     console.log("logo is appearing");
 }

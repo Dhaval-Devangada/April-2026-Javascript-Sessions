@@ -2,7 +2,7 @@
  * Program 10
  */
 
-import running, {PI as MyPI,driving, print as doPrint} from './utilThree.js'
+import running, { PI as MyPI, driving, print as doPrint } from './utilThree.js'
 
 //we can not rename the "default function" like below. It will give an error. try by uncommneting below
 //import running as doRunning , {PI as MyPI,driving, print as doPrint} from './utilThree.js'
