@@ -28,10 +28,10 @@ class BMW extends Car {
 
         //we have used "super" keyword with the method and its working fine
         //but in JS we can not access the "super class" variable  using the "super" keyword
-        //in JS "super" works, only for mehods
+        //in JS "super" works, only for methods
 
         //below we are accessing the BMW's "speed"
-        console.log(this.speed);//current class speed
+        console.log(this.speed);//current class speed //check by writing "myspeed" //using "this" we can access parent class variable but by using "super.myspeed" gives us undefine
 
         //below we are accessing the CAR's "speed"
         //below when we write the "super." then we won't get the suggestion for "speed". with "this." we will get the suggestion

@@ -45,7 +45,7 @@ class Car {
 
 class BMW extends Car { //and BMW is child of CAR class so we have to use "extends" keyword
     // BMW is a child class and Car is a parent class
-    //when we create the the framework and "base page class" at that time this concept will be useful for us.
+    //when we create the framework and create the  "base page class" in framework, at that time this concept will be useful for us.
 
     //BMW clsss own variable
     speed = 200;
@@ -90,7 +90,7 @@ console.log(bmw.speed);//BMW has own speed so this willl give us - 200. BMW has 
 
 //now using child class reference varible "bmw" we call "start()" so which method will be called?
 /**
- * "bmw" will go an check in it's own class "BMW", that do i have the "start" method.
+ * "bmw" will go an check in it's own class "BMW", that do i have the "start" method?
  * NO - BMW class dosen't have "start()" method.
  * now BMW class will try to inherit "start()" from the "Car" class 
  * */
@@ -158,7 +158,7 @@ car.refuel(); //individual - available in the car class
 //there is no upcasting and downcasting here.
 
 
-///now using parent class reference varible "car" Can we call "private billing()" outside of the class - NO
+//now using parent class reference varible "car" Can we call "private billing()" outside of the class - NO
 //try by uncommoenting below - to check the error
 //car.#billing();
 //error is > Property '#billing' is not accessible outside class 'CAR' because it has a private identifier
@@ -167,10 +167,10 @@ car.refuel(); //individual - available in the car class
 car.getBilling();
 //we can not access "billing()" directly because of the private.
 
-//child also can not access the biling method.
-//remember that private methods can not be overridden
+//child also can not access the billing method.
+//remember that private  methods can not be overridden
 //we don't have the protected keyword in the javascript
 //in JS we have only "public and private"
-//"protected" is there in the "tupescript"
+//"protected" is there in the "typescript"
 //JS object oriented is very flexiable and very limited. NO concept of "abstraction". No concept of "interface".No concep of "Protected" also
 //there is no @override in js 

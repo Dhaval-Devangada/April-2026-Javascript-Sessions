@@ -63,7 +63,7 @@ class UpdatedBrowser {
     launchBrowser() {
         console.log('launching the browser');
 
-        //can "launchBrowser()" access other private methods? YES - because they are part of same object. we don't need to create getter and setter for the methods. getter and setters only for the values.
+        //can "launchBrowser()" access other private methods? YES - because they are part of same object. we don't need to create getter and setter for the methods. getter and setters only for the variables/values.
         //so "launchBrowser" says that internally i will check otherthing [OSComptiable,RAMSize,Upgrade] by using "this" keyword
         this.#checkOSComptiable();
         this.#checkRAMSize();
@@ -93,7 +93,7 @@ let updatedObj = new UpdatedBrowser();
 
 //now from user persepctive only one method we need to call which is below and public method
 updatedObj.launchBrowser();
-//above is he better way of designing the code / writing the code
+//above is the better way of designing the code / writing the code
 //we don't create the getter and setters for the methods they are only for the variables
 //so is this/ above encapsulation - YES
 //encapsulation is not just about getter and setter - thats a wrong concept

@@ -16,7 +16,7 @@ class LoginPage {
     }
 
     //now we have already gave the initial values 
-    //now to later on to change/update the "username/passwrod", we need to "create" the "setters"
+    //now to later on to change/update the "username/passwrod", we need to create the "setters"
     //but what if we try to access/print the "userName/password" 
     //to check the access comment all the "getter()" and "setter()" then run "1 section[without getter()/setter()]"
 
@@ -65,7 +65,7 @@ let pwd = lp.getPassword();//lp.getPassword, please access the "private "#passwo
 console.log(pwd);
 
 /**
- * so now think, that without getters, do we have anyway to access private "#username/#password"
+ * so now think, that without getters, do we have any way to access private "#username/#password"
  * NO - there is no other way. 
  * Try by removing "getter"
  * We have to go via public layer and then try to access.
@@ -86,7 +86,7 @@ console.log(newPwd);//this is updated password
 
 /**
  * constructor set the initial values
- * seter is always for update 
+ * setter is always for update 
  * getter is for fetching the value anytime
  */
 

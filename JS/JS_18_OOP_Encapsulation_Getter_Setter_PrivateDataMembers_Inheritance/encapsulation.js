@@ -15,16 +15,16 @@
  * Refer screenshot: 1
  * We have created one object from the class and we divide that object into two parts
  * in second part we have some "private data members" available [for example we have few private methods and few private variable are available]
- * so now whenever some tries to create the object of our class - they will try to create the object outside of the class and it will have some "object reference" as well [let obj = new Employee()]
+ * so now whenever someone tries to create the object of our class - they will try to create the object outside of the class and it will have some "object reference" as well [let obj = new Employee()]
  * now by using "obj" reference  we will try to access the property of the object "new Employee"
- * as of now we only have "private methos and private variable"
- * so if we try to access those "private methos and private variable" using "obj" reference then we can not access it because those are declared with "private access modifires"
- * so whatever the data members [methods/variable] are private , we can not access then directly outside of that class directly
+ * as of now we only have "private metho9ds and private variable"
+ * so if we try to access those "private methods and private variable" using "obj" reference then we can not access it because those are declared with "private access modifires"
+ * so whatever the data members [methods/variable] are private , we can not access them directly outside of that class
  * so here using "obj" object reference, we can not access the private data members directly
  * 
- * so how we can access those members?
+ * so how we can access those private members?
  * We have first part, which is public section
- * and we have public data members available 
+ * and we have public data members available there
  * public means - They are publicly available , anayone can access them.
  * in public section we have public variables and public methods 
  * we can access those [public variables and public methods] directly by "obj" reference
@@ -33,7 +33,7 @@
  * public data members can call the private data members internally.
  * those private data members are the part of the "current object" only so we can call them using "this" keyword
  * 
- * so outside user can access the public section
+ * outside user can access the public section
  * and public secion able to access "private" section which are available in the object
  * so outside user does not have the direct access to the "private data members"
  * they have the access to "private data member" via public layer 
@@ -64,12 +64,12 @@ class Employee {
     }
 
     /**
-     * if just observe the above things (3 variables and 1 constructor)
+     * If you just observe the above things (3 variables and 1 constructor)
      * then you can see the basic concept of the encapsulation
-     * above constructor is private/public? - remember that there is concept of "private constructor" in the JS 
-     * above constructor is publicl available, anyone can access that constructor. 
-     * so whwenever anyone create the object of the "Employee" class then above constructor will be called 
-     * we weill supply the 3 values in the constructor so those values will be given to the "private variables" of the class
+     * above constructor is private/public? - remember that there is no concept of "private constructor" in the JS 
+     * above constructor is publicly available, anyone can access that constructor. 
+     * so whenever anyone create the object of the "Employee" class then above constructor will be called 
+     * we will supply the 3 values in the constructor so those values will be given to the "private variables" of the class
      * 
      * so here #salay is a private variable, and here we are asigging the "value" to private variable via "public constructor"
      * 
@@ -79,12 +79,12 @@ class Employee {
     /**
      * other then constructor, what we can do - to acheive the encapsulation
      * we can use the "getter and setter methods"
-     * thsese "getter and setters" are publicaly available
+     * thsese "getter and setters" are publicly available
      * how to create "getter and setter"
      * rember that in JS we don't have "public" keyword, we directly write the "method name" 
      */
 
-    //do we really need to create "setName()" , to set the name - NO because "name" is publicaly available and anyone can access it without any problem.  
+    //do we really need to create "setName()" , to set the name - NO, because "name" is publicaly available and anyone can access it without any problem.  
     //we can simply access the "name and age" variable by using the object reference.
     //we don't need to create below method to "set the name"
     setName(name) {
@@ -110,8 +110,8 @@ class Employee {
      * 2.private [salary]
      * 
      * [public "setSalary()" ] can access the [private "#salary" variable] internally? - YES - we can access it by using the "this" keyword
-     * we can "set the salary" by using the "this" keyword
-     * and we can "get the salary" as well, by using the "this" keyword
+     * we can "set the salary" by using the "this" keyword [because setSalary is public method]
+     * and we can "get the salary" as well, by using the "this" keyword [because getSalary is public method]
      * because they all [private and public data] are the part of the same object  
      */
 
